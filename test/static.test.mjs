@@ -10,11 +10,11 @@ const json = async (rel) => JSON.parse(await readFile(path.join(root, rel), 'utf
 test('package manifest declares publish metadata and DSH 0.3/0.4 compatibility', async () => {
   const pkg = await json('package.json')
   assert.equal(pkg.name, 'dsh-game-agent-studio')
-  assert.equal(pkg.version, '0.3.0')
+  assert.equal(pkg.version, '0.4.0')
   assert.equal(pkg.private, false)
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.type, 'module')
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4 || ^0.4.0-rc.1')
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1')
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.deepEqual(pkg.dsh.client.inject, [
@@ -113,8 +113,9 @@ test('market catalog files match the published plugin and format-1 rules', async
   assert.equal(plugin.icon, icon)
   assert.equal(plugin.metadata.category, 'workflow')
   assert.ok(plugin.metadata.keywords.includes('dshm'))
-  assert.equal(plugin.versions.length, 1)
-  const version = plugin.versions[0]
+  assert.ok(plugin.versions.length >= 1)
+  const version = plugin.versions.find((item) => item.version === pkg.version)
+  assert.ok(version, 'index must list the current package version')
   assert.equal(version.version, pkg.version)
   assert.ok(Number.isInteger(version.publishTimestamp) && version.publishTimestamp > 1_000_000_000)
   assert.equal(version.source.type, 'git')
