@@ -1,0 +1,17 @@
+version: 1
+project:
+  name: 夜港
+  genre: roguelite
+  stage: Concept
+  engine: custom
+quality_gates:
+  build: required
+  logic: required
+  contract: required
+agents:
+  pool:
+    - producer
+    - creative-director
+    - lead-programmer
+    - art-director
+    - qa-lead

@@ -1,0 +1,77 @@
+{
+  "name": "dsh-game-agent-studio",
+  "version": "0.3.0",
+  "private": false,
+  "description": "Game-development team control plane for DeepSeek Harness: 20-lifecycle-gate catalog with evidence-backed four-state verdicts, scope ledger, 49-role tiered roster with boundary cards, asset/license audit, change transactions with rollback and recheck, and a Web team workbench. Supports DSH 0.3.0-rc.4 and 0.4.0-rc.1.",
+  "license": "MIT",
+  "author": "JINLUOSHIJIN (https://github.com/JINLUOSHIJIN)",
+  "homepage": "https://github.com/JINLUOSHIJIN/dsh-GameAgentStudio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JINLUOSHIJIN/dsh-GameAgentStudio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JINLUOSHIJIN/dsh-GameAgentStudio/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "game-development",
+    "game-design",
+    "agent-tools",
+    "workflow",
+    "dshm"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "src",
+    "locale",
+    "icon.svg",
+    "assets",
+    "docs",
+    "README.md",
+    "README.en.md",
+    "RELEASE.md",
+    "CREDITS.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1",
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

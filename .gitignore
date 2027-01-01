@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tgz
+
+# 运行态项目状态（示例目录也不提交 .studio）
+.studio/
+
+# 本地环境、日志与备份
+.env
+.env.*
+*.log
+logs/
+backups/
+.DS_Store
+Thumbs.db
+*.local

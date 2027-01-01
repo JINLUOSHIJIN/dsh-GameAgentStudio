@@ -1,0 +1,1107 @@
+{
+  "schema": "gas.playbook.v1",
+  "note": "7 stages / 43 steps / 20 gates / 74 workflows synthesized for dsh-GameAgentStudio. Workflow ids are ccgs-studio skill ids (78 minus help/settings/onboard/skill-improve); step wording and gate mapping are this studio original.",
+  "stages": [
+    {
+      "id": "concept",
+      "title": "概念",
+      "order": 1,
+      "gates": [
+        "G01",
+        "G02"
+      ],
+      "purpose": "把点子变成可判断是否值得做的首版承诺。"
+    },
+    {
+      "id": "systems",
+      "title": "系统设计",
+      "order": 2,
+      "gates": [
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "purpose": "拆清系统、验收与数值假设。"
+    },
+    {
+      "id": "technical",
+      "title": "技术准备",
+      "order": 3,
+      "gates": [
+        "G06",
+        "G07"
+      ],
+      "purpose": "定架构、ADR、测试策略与回滚路径。"
+    },
+    {
+      "id": "preproduction",
+      "title": "前期制作",
+      "order": 4,
+      "gates": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "purpose": "用垂直切片证明能玩，并锁定风格、音频与交互规范。"
+    },
+    {
+      "id": "production",
+      "title": "生产",
+      "order": 5,
+      "gates": [
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "purpose": "按内容表交付全部内容、清占位、过回归和性能门槛。"
+    },
+    {
+      "id": "polish",
+      "title": "打磨",
+      "order": 6,
+      "gates": [
+        "G17",
+        "G18"
+      ],
+      "purpose": "真实试玩、平衡复核、冻结候选版。"
+    },
+    {
+      "id": "release",
+      "title": "发布",
+      "order": 7,
+      "gates": [
+        "G19",
+        "G20"
+      ],
+      "purpose": "清单、许可、署名、发布包与用户签收。"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "stage": "concept",
+      "title": "接住点子并记录原话",
+      "description": "把用户原话、约束与待澄清事项写下来；新增范围走 scope ledger。",
+      "gates": [],
+      "outputs": [],
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "id": "S02",
+      "stage": "concept",
+      "title": "写一页纸",
+      "description": "产出卖点、目标玩家、核心操作、首版范围四项。",
+      "gates": [
+        "G01"
+      ],
+      "outputs": [
+        "production/00-onepager.md"
+      ],
+      "roles": [
+        "producer",
+        "creative-director"
+      ]
+    },
+    {
+      "id": "S03",
+      "stage": "concept",
+      "title": "写玩法支柱与反支柱",
+      "description": "每条支柱要能被“如果…则说明这条支柱错”的压力测试。",
+      "gates": [
+        "G02"
+      ],
+      "outputs": [
+        "production/01-pillars.md"
+      ],
+      "roles": [
+        "creative-director"
+      ]
+    },
+    {
+      "id": "S04",
+      "stage": "concept",
+      "title": "定首版边界与不做清单",
+      "description": "把范围外事项写进“首版不做”；没有用户取舍就不开工。",
+      "gates": [],
+      "outputs": [
+        "production/02-scope-boundary.md"
+      ],
+      "roles": [
+        "producer",
+        "creative-director"
+      ]
+    },
+    {
+      "id": "S05",
+      "stage": "concept",
+      "title": "画核心玩法循环与失败条件",
+      "description": "说明玩家每一步做什么、为什么再开一局。",
+      "gates": [],
+      "outputs": [
+        "production/04-core-loop.md"
+      ],
+      "roles": [
+        "creative-director",
+        "systems-designer"
+      ]
+    },
+    {
+      "id": "S06",
+      "stage": "concept",
+      "title": "概念过关评审",
+      "description": "过 G01/G02；决定继续、补资料或收回。",
+      "gates": [
+        "G01",
+        "G02"
+      ],
+      "outputs": [],
+      "roles": [
+        "producer",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S07",
+      "stage": "systems",
+      "title": "建系统地图与 game-spec 草稿",
+      "description": "design/game-spec.json 保留 systems 等可验证结构。",
+      "gates": [
+        "G03"
+      ],
+      "outputs": [
+        "design/game-spec.json"
+      ],
+      "roles": [
+        "systems-designer",
+        "game-designer"
+      ]
+    },
+    {
+      "id": "S08",
+      "stage": "systems",
+      "title": "写系统 GDD 与验收标准",
+      "description": "每个系统写清边界、交互和怎么验收。",
+      "gates": [
+        "G03"
+      ],
+      "outputs": [
+        "production/03-system-gdd.md"
+      ],
+      "roles": [
+        "systems-designer",
+        "game-designer"
+      ]
+    },
+    {
+      "id": "S09",
+      "stage": "systems",
+      "title": "细化核心循环数值与失败条件",
+      "description": "可玩的规则与可复核的验收定义放在一起。",
+      "gates": [
+        "G04"
+      ],
+      "outputs": [
+        "production/04-core-loop.md"
+      ],
+      "roles": [
+        "systems-designer",
+        "gameplay-programmer"
+      ]
+    },
+    {
+      "id": "S10",
+      "stage": "systems",
+      "title": "做平衡/难度假设并仿真",
+      "description": "运行 balance 工具写 evidence；真证据前 G05 是 UNEVALUATED。",
+      "gates": [
+        "G05"
+      ],
+      "outputs": [],
+      "roles": [
+        "systems-designer",
+        "game-designer"
+      ]
+    },
+    {
+      "id": "S11",
+      "stage": "systems",
+      "title": "检查系统依赖与冲突",
+      "description": "记录一致性冲突与决策，避免互相打架的规则。",
+      "gates": [],
+      "outputs": [
+        "production/03-system-gdd.md"
+      ],
+      "roles": [
+        "systems-designer",
+        "creative-director"
+      ]
+    },
+    {
+      "id": "S12",
+      "stage": "systems",
+      "title": "系统设计门禁评审",
+      "description": "确认 G03/G04/G05：哪些 PASS、哪些有证据、哪些还需补。",
+      "gates": [
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "producer"
+      ]
+    },
+    {
+      "id": "S13",
+      "stage": "technical",
+      "title": "选引擎/技术栈并写架构草图",
+      "description": "说明模块、数据流、边界与目标平台。",
+      "gates": [
+        "G06"
+      ],
+      "outputs": [
+        "production/06-architecture.md"
+      ],
+      "roles": [
+        "technical-director",
+        "lead-programmer"
+      ]
+    },
+    {
+      "id": "S14",
+      "stage": "technical",
+      "title": "写关键 ADR 与回滚方案",
+      "description": "记录不可逆的选择、替代方案和如何撤回。",
+      "gates": [
+        "G06"
+      ],
+      "outputs": [
+        "production/06-architecture.md"
+      ],
+      "roles": [
+        "technical-director",
+        "lead-programmer"
+      ]
+    },
+    {
+      "id": "S15",
+      "stage": "technical",
+      "title": "建测试策略与验收清单",
+      "description": "界定自动测试、手动验收、回归范围。",
+      "gates": [
+        "G07"
+      ],
+      "outputs": [
+        "production/07-test-plan.md"
+      ],
+      "roles": [
+        "qa-lead",
+        "lead-programmer"
+      ]
+    },
+    {
+      "id": "S16",
+      "stage": "technical",
+      "title": "搭构建/运行/证据管线",
+      "description": "让构建、logic、contract、回归生成可复核证据。",
+      "gates": [
+        "G08"
+      ],
+      "outputs": [],
+      "roles": [
+        "lead-programmer",
+        "technical-director"
+      ]
+    },
+    {
+      "id": "S17",
+      "stage": "technical",
+      "title": "技术就绪评审",
+      "description": "确认 G06/G07 与回滚方案齐备，再进入制作。",
+      "gates": [
+        "G06",
+        "G07"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "technical-director"
+      ]
+    },
+    {
+      "id": "S18",
+      "stage": "preproduction",
+      "title": "实现最小垂直切片",
+      "description": "只做证明核心循环的一小段可玩内容。",
+      "gates": [
+        "G08"
+      ],
+      "outputs": [],
+      "roles": [
+        "gameplay-programmer",
+        "lead-programmer"
+      ]
+    },
+    {
+      "id": "S19",
+      "stage": "preproduction",
+      "title": "跑构建、逻辑与契约验证",
+      "description": "真实引擎/测试证据写 Foundry evidence board。",
+      "gates": [
+        "G08"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "lead-programmer"
+      ]
+    },
+    {
+      "id": "S20",
+      "stage": "preproduction",
+      "title": "定美术风格圣经与色板",
+      "description": "写清风格、色板、资产命名/尺寸规范。",
+      "gates": [
+        "G09"
+      ],
+      "outputs": [
+        "design/art-bible.md"
+      ],
+      "roles": [
+        "art-director",
+        "technical-artist"
+      ]
+    },
+    {
+      "id": "S21",
+      "stage": "preproduction",
+      "title": "跑风格检查与资产规范审查",
+      "description": "用 style_bible_check 一类真实检查产出 style 证据。",
+      "gates": [
+        "G09"
+      ],
+      "outputs": [],
+      "roles": [
+        "art-director",
+        "technical-artist"
+      ]
+    },
+    {
+      "id": "S22",
+      "stage": "preproduction",
+      "title": "写音频/界面/输入规范",
+      "description": "音频事件、界面状态和输入方案可被实现与验收。",
+      "gates": [
+        "G10"
+      ],
+      "outputs": [
+        "production/10-audio-ux.md"
+      ],
+      "roles": [
+        "audio-director",
+        "ux-designer"
+      ]
+    },
+    {
+      "id": "S23",
+      "stage": "preproduction",
+      "title": "前期制作门禁评审",
+      "description": "确认 G08/G09/G10 后再扩内容生产。",
+      "gates": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "producer"
+      ]
+    },
+    {
+      "id": "S24",
+      "stage": "production",
+      "title": "建内容生产表与责任人",
+      "description": "内容表列清资产/关卡、责任角色与覆盖标准。",
+      "gates": [
+        "G11"
+      ],
+      "outputs": [
+        "production/11-content-table.md"
+      ],
+      "roles": [
+        "producer",
+        "art-director"
+      ]
+    },
+    {
+      "id": "S25",
+      "stage": "production",
+      "title": "生产关卡、角色、道具等资产",
+      "description": "逐项补齐内容并保留来源与版本。",
+      "gates": [
+        "G11"
+      ],
+      "outputs": [],
+      "roles": [
+        "gameplay-programmer",
+        "art-director"
+      ]
+    },
+    {
+      "id": "S26",
+      "stage": "production",
+      "title": "登记资产、许可与占位",
+      "description": "在 .studio/assets-index.jsonl 登记 id/path/type/tags/license/source，占位也要显式标注。",
+      "gates": [
+        "G12"
+      ],
+      "outputs": [],
+      "roles": [
+        "art-director",
+        "producer"
+      ]
+    },
+    {
+      "id": "S27",
+      "stage": "production",
+      "title": "清占位并审许可",
+      "description": "替换所有占位资产；确保每个引用资产有 license。",
+      "gates": [
+        "G12"
+      ],
+      "outputs": [
+        ".studio/assets-index.jsonl"
+      ],
+      "roles": [
+        "art-director",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S28",
+      "stage": "production",
+      "title": "内容覆盖对照与验收",
+      "description": "对照内容表写“已实现 / 缺口 / 验收”。",
+      "gates": [
+        "G13"
+      ],
+      "outputs": [
+        "production/13-content-coverage.md"
+      ],
+      "roles": [
+        "qa-lead",
+        "producer"
+      ]
+    },
+    {
+      "id": "S29",
+      "stage": "production",
+      "title": "性能测量与调优",
+      "description": "真实 perf 工具写入 perf 证据；不手写通过。",
+      "gates": [
+        "G14"
+      ],
+      "outputs": [],
+      "roles": [
+        "performance-analyst",
+        "technical-director"
+      ]
+    },
+    {
+      "id": "S30",
+      "stage": "production",
+      "title": "回归套件跑通",
+      "description": "重跑基线关键路径，记录 regression 证据。",
+      "gates": [
+        "G15"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "qa-tester"
+      ]
+    },
+    {
+      "id": "S31",
+      "stage": "production",
+      "title": "可访问性与输入验收",
+      "description": "覆盖输入方案、可访问性与验收记录。",
+      "gates": [
+        "G16"
+      ],
+      "outputs": [
+        "production/16-accessibility.md"
+      ],
+      "roles": [
+        "accessibility-specialist",
+        "qa-tester"
+      ]
+    },
+    {
+      "id": "S32",
+      "stage": "production",
+      "title": "生产阶段门禁评审",
+      "description": "汇总 G11–G16，解决所有 FAIL 与 UNEVALUATED。",
+      "gates": [
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "producer"
+      ]
+    },
+    {
+      "id": "S33",
+      "stage": "polish",
+      "title": "真实试玩与体验记录",
+      "description": "把扮演玩家的试玩观察写下来，不是模型自评。",
+      "gates": [
+        "G17"
+      ],
+      "outputs": [
+        "production/17-playtest-report.md"
+      ],
+      "roles": [
+        "qa-lead",
+        "game-designer"
+      ]
+    },
+    {
+      "id": "S34",
+      "stage": "polish",
+      "title": "修复试玩反馈的阻断问题",
+      "description": "按严重度关闭会影响核心体验的问题。",
+      "gates": [
+        "G17"
+      ],
+      "outputs": [],
+      "roles": [
+        "lead-programmer",
+        "gameplay-programmer"
+      ]
+    },
+    {
+      "id": "S35",
+      "stage": "polish",
+      "title": "难度与数值二次平衡",
+      "description": "按试玩数据调参并重跑 balance/experience 证据。",
+      "gates": [
+        "G05",
+        "G17"
+      ],
+      "outputs": [],
+      "roles": [
+        "systems-designer",
+        "game-designer"
+      ]
+    },
+    {
+      "id": "S36",
+      "stage": "polish",
+      "title": "候选版冻结与风险清单",
+      "description": "写“冻结 / 已知缺陷 / 风险”，不再悄悄扩范围。",
+      "gates": [
+        "G18"
+      ],
+      "outputs": [
+        "production/18-rc-risk.md"
+      ],
+      "roles": [
+        "producer",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S37",
+      "stage": "polish",
+      "title": "关闭待决范围与开放改动",
+      "description": "pending scope=0；open changes=0，否则 G18 不通过。",
+      "gates": [
+        "G18"
+      ],
+      "outputs": [],
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "id": "S38",
+      "stage": "polish",
+      "title": "打磨阶段门禁评审",
+      "description": "确认 G17/G18 与 CONCERNS 的赌注都已被看见。",
+      "gates": [
+        "G17",
+        "G18"
+      ],
+      "outputs": [],
+      "roles": [
+        "qa-lead",
+        "producer"
+      ]
+    },
+    {
+      "id": "S39",
+      "stage": "release",
+      "title": "发布清单、回滚、已知缺陷、构建哈希",
+      "description": "发布清单写出回滚方案、已知缺陷、构建哈希与署名。",
+      "gates": [
+        "G19"
+      ],
+      "outputs": [
+        "production/11-release-checklist.md"
+      ],
+      "roles": [
+        "release-manager",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S40",
+      "stage": "release",
+      "title": "许可审计与署名段落",
+      "description": "所有资产有许可；需署名者名字出现在发布清单。",
+      "gates": [
+        "G12",
+        "G19"
+      ],
+      "outputs": [],
+      "roles": [
+        "release-manager",
+        "art-director"
+      ]
+    },
+    {
+      "id": "S41",
+      "stage": "release",
+      "title": "打发布候选包并复跑回归",
+      "description": "最终产物必须对应新的回归证据与构建哈希。",
+      "gates": [
+        "G15",
+        "G19"
+      ],
+      "outputs": [],
+      "roles": [
+        "release-manager",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S42",
+      "stage": "release",
+      "title": "上线签收（仅用户）",
+      "description": "由用户明确说可以上线后 gas_gate_signoff(G20)；模型不能自签。",
+      "gates": [
+        "G20"
+      ],
+      "outputs": [],
+      "roles": [
+        "producer",
+        "qa-lead"
+      ]
+    },
+    {
+      "id": "S43",
+      "stage": "release",
+      "title": "复盘并写下一轮路线",
+      "description": "记录决定、教训与下一轮候选，不把已交付内容当完整体。",
+      "gates": [],
+      "outputs": [
+        "decision_record"
+      ],
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "adopt",
+      "sourceSkill": "adopt",
+      "title": "adopt"
+    },
+    {
+      "id": "architecture-decision",
+      "sourceSkill": "architecture-decision",
+      "title": "architecture decision"
+    },
+    {
+      "id": "architecture-review",
+      "sourceSkill": "architecture-review",
+      "title": "architecture review"
+    },
+    {
+      "id": "art-bible",
+      "sourceSkill": "art-bible",
+      "title": "art bible"
+    },
+    {
+      "id": "asset-audit",
+      "sourceSkill": "asset-audit",
+      "title": "asset audit"
+    },
+    {
+      "id": "asset-spec",
+      "sourceSkill": "asset-spec",
+      "title": "asset spec"
+    },
+    {
+      "id": "balance-check",
+      "sourceSkill": "balance-check",
+      "title": "balance check"
+    },
+    {
+      "id": "brainstorm",
+      "sourceSkill": "brainstorm",
+      "title": "brainstorm"
+    },
+    {
+      "id": "bug-report",
+      "sourceSkill": "bug-report",
+      "title": "bug report"
+    },
+    {
+      "id": "bug-triage",
+      "sourceSkill": "bug-triage",
+      "title": "bug triage"
+    },
+    {
+      "id": "changelog",
+      "sourceSkill": "changelog",
+      "title": "changelog"
+    },
+    {
+      "id": "code-review",
+      "sourceSkill": "code-review",
+      "title": "code review"
+    },
+    {
+      "id": "consistency-check",
+      "sourceSkill": "consistency-check",
+      "title": "consistency check"
+    },
+    {
+      "id": "content-audit",
+      "sourceSkill": "content-audit",
+      "title": "content audit"
+    },
+    {
+      "id": "create-architecture",
+      "sourceSkill": "create-architecture",
+      "title": "create architecture"
+    },
+    {
+      "id": "create-control-manifest",
+      "sourceSkill": "create-control-manifest",
+      "title": "create control manifest"
+    },
+    {
+      "id": "create-epics",
+      "sourceSkill": "create-epics",
+      "title": "create epics"
+    },
+    {
+      "id": "create-stories",
+      "sourceSkill": "create-stories",
+      "title": "create stories"
+    },
+    {
+      "id": "cut",
+      "sourceSkill": "cut",
+      "title": "cut"
+    },
+    {
+      "id": "day-one-patch",
+      "sourceSkill": "day-one-patch",
+      "title": "day one patch"
+    },
+    {
+      "id": "design-review",
+      "sourceSkill": "design-review",
+      "title": "design review"
+    },
+    {
+      "id": "design-system",
+      "sourceSkill": "design-system",
+      "title": "design system"
+    },
+    {
+      "id": "dev-story",
+      "sourceSkill": "dev-story",
+      "title": "dev story"
+    },
+    {
+      "id": "estimate",
+      "sourceSkill": "estimate",
+      "title": "estimate"
+    },
+    {
+      "id": "gate-check",
+      "sourceSkill": "gate-check",
+      "title": "gate check"
+    },
+    {
+      "id": "hotfix",
+      "sourceSkill": "hotfix",
+      "title": "hotfix"
+    },
+    {
+      "id": "launch-checklist",
+      "sourceSkill": "launch-checklist",
+      "title": "launch checklist"
+    },
+    {
+      "id": "localize",
+      "sourceSkill": "localize",
+      "title": "localize"
+    },
+    {
+      "id": "map-systems",
+      "sourceSkill": "map-systems",
+      "title": "map systems"
+    },
+    {
+      "id": "milestone-review",
+      "sourceSkill": "milestone-review",
+      "title": "milestone review"
+    },
+    {
+      "id": "next-step",
+      "sourceSkill": "next-step",
+      "title": "next step"
+    },
+    {
+      "id": "patch-notes",
+      "sourceSkill": "patch-notes",
+      "title": "patch notes"
+    },
+    {
+      "id": "perf-profile",
+      "sourceSkill": "perf-profile",
+      "title": "perf profile"
+    },
+    {
+      "id": "playtest-report",
+      "sourceSkill": "playtest-report",
+      "title": "playtest report"
+    },
+    {
+      "id": "project-settings",
+      "sourceSkill": "project-settings",
+      "title": "project settings"
+    },
+    {
+      "id": "project-stage-detect",
+      "sourceSkill": "project-stage-detect",
+      "title": "project stage detect"
+    },
+    {
+      "id": "propagate-design-change",
+      "sourceSkill": "propagate-design-change",
+      "title": "propagate design change"
+    },
+    {
+      "id": "prototype",
+      "sourceSkill": "prototype",
+      "title": "prototype"
+    },
+    {
+      "id": "qa-plan",
+      "sourceSkill": "qa-plan",
+      "title": "qa plan"
+    },
+    {
+      "id": "quick-design",
+      "sourceSkill": "quick-design",
+      "title": "quick design"
+    },
+    {
+      "id": "regression-suite",
+      "sourceSkill": "regression-suite",
+      "title": "regression suite"
+    },
+    {
+      "id": "release-checklist",
+      "sourceSkill": "release-checklist",
+      "title": "release checklist"
+    },
+    {
+      "id": "retrospective",
+      "sourceSkill": "retrospective",
+      "title": "retrospective"
+    },
+    {
+      "id": "reverse-document",
+      "sourceSkill": "reverse-document",
+      "title": "reverse document"
+    },
+    {
+      "id": "review-all-gdds",
+      "sourceSkill": "review-all-gdds",
+      "title": "review all gdds"
+    },
+    {
+      "id": "scope-check",
+      "sourceSkill": "scope-check",
+      "title": "scope check"
+    },
+    {
+      "id": "security-audit",
+      "sourceSkill": "security-audit",
+      "title": "security audit"
+    },
+    {
+      "id": "setup-engine",
+      "sourceSkill": "setup-engine",
+      "title": "setup engine"
+    },
+    {
+      "id": "skill-test",
+      "sourceSkill": "skill-test",
+      "title": "skill test"
+    },
+    {
+      "id": "smoke-check",
+      "sourceSkill": "smoke-check",
+      "title": "smoke check"
+    },
+    {
+      "id": "soak-test",
+      "sourceSkill": "soak-test",
+      "title": "soak test"
+    },
+    {
+      "id": "sprint-plan",
+      "sourceSkill": "sprint-plan",
+      "title": "sprint plan"
+    },
+    {
+      "id": "sprint-status",
+      "sourceSkill": "sprint-status",
+      "title": "sprint status"
+    },
+    {
+      "id": "start",
+      "sourceSkill": "start",
+      "title": "start"
+    },
+    {
+      "id": "story-done",
+      "sourceSkill": "story-done",
+      "title": "story done"
+    },
+    {
+      "id": "story-readiness",
+      "sourceSkill": "story-readiness",
+      "title": "story readiness"
+    },
+    {
+      "id": "team-audio",
+      "sourceSkill": "team-audio",
+      "title": "team audio"
+    },
+    {
+      "id": "team-combat",
+      "sourceSkill": "team-combat",
+      "title": "team combat"
+    },
+    {
+      "id": "team-level",
+      "sourceSkill": "team-level",
+      "title": "team level"
+    },
+    {
+      "id": "team-live-ops",
+      "sourceSkill": "team-live-ops",
+      "title": "team live ops"
+    },
+    {
+      "id": "team-narrative",
+      "sourceSkill": "team-narrative",
+      "title": "team narrative"
+    },
+    {
+      "id": "team-polish",
+      "sourceSkill": "team-polish",
+      "title": "team polish"
+    },
+    {
+      "id": "team-qa",
+      "sourceSkill": "team-qa",
+      "title": "team qa"
+    },
+    {
+      "id": "team-release",
+      "sourceSkill": "team-release",
+      "title": "team release"
+    },
+    {
+      "id": "team-ui",
+      "sourceSkill": "team-ui",
+      "title": "team ui"
+    },
+    {
+      "id": "tech-debt",
+      "sourceSkill": "tech-debt",
+      "title": "tech debt"
+    },
+    {
+      "id": "test-evidence-review",
+      "sourceSkill": "test-evidence-review",
+      "title": "test evidence review"
+    },
+    {
+      "id": "test-flakiness",
+      "sourceSkill": "test-flakiness",
+      "title": "test flakiness"
+    },
+    {
+      "id": "test-helpers",
+      "sourceSkill": "test-helpers",
+      "title": "test helpers"
+    },
+    {
+      "id": "test-setup",
+      "sourceSkill": "test-setup",
+      "title": "test setup"
+    },
+    {
+      "id": "ux-design",
+      "sourceSkill": "ux-design",
+      "title": "ux design"
+    },
+    {
+      "id": "ux-review",
+      "sourceSkill": "ux-review",
+      "title": "ux review"
+    },
+    {
+      "id": "vertical-slice",
+      "sourceSkill": "vertical-slice",
+      "title": "vertical slice"
+    },
+    {
+      "id": "write-changelog",
+      "sourceSkill": "write-changelog",
+      "title": "write changelog"
+    }
+  ],
+  "counts": {
+    "stages": 7,
+    "steps": 43,
+    "gates": 20,
+    "workflows": 74
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "meta.title": "Game Agent Studio",
+  "meta.description": "Game team control plane for DSH: 49-role 5/12/49 roster with boundary cards, scope-change ledger, 20-gate lifecycle with four-state verdicts (PASS, CONCERNS, FAIL, UNEVALUATED), asset/license audit, backup → rollback → recheck change transactions, and a Web workbench (sidebar entry “Game team”). Data stays in .studio/; it does not spawn agents, run games, sign for the user, or change DSH approval/sandbox settings. Supports DSH 0.3.0-rc.4 / 0.3.0-rc.5 and 0.4.0-rc.1."
+}

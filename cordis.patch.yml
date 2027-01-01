@@ -1,0 +1,5 @@
+# dsh-GameAgentStudio — host-only bundle. Adds project-level team / scope / gate / change tools.
+- insert:
+    - id: game-agent-studio
+      name: dsh-game-agent-studio
+      config: {}

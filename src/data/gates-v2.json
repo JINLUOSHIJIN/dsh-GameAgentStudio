@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "GasStudio 20-gate lifecycle catalog",
+    "revision": "2026-12-29.v2",
+    "note": "20 gates synthesized for dsh-GameAgentStudio. G01/G02/G03/G05/G08/G12/G15/G19 align with the names in the source AI game team plan; other ids are this studio's explicit lifecycle definitions. Runtime evidence gates read Foundry's production/evidence/board.json and return UNEVALUATED until real evidence exists."
+  },
+  "gates": [
+    {
+      "id": "G01", "stage": "concept", "title": "一页纸完整性", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/00-onepager.md", "minChars": 80 },
+        { "kind": "markdown_sections", "path": "production/00-onepager.md", "sections": ["卖点", "目标玩家", "核心操作", "首版范围"] }
+      ]
+    },
+    {
+      "id": "G02", "stage": "concept", "title": "玩法支柱压力测试", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/01-pillars.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/01-pillars.md", "sections": ["支柱", "反支柱"] },
+        { "kind": "text_contains", "path": "production/01-pillars.md", "terms": ["如果"], "caseSensitive": false }
+      ]
+    },
+    {
+      "id": "G03", "stage": "systems", "title": "系统拆解覆盖", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "design/game-spec.json", "minChars": 30 },
+        { "kind": "json_array_min", "path": "design/game-spec.json", "jsonPath": "systems", "min": 3 },
+        { "kind": "file_nonempty", "path": "production/03-system-gdd.md", "minChars": 40 },
+        { "kind": "markdown_sections", "path": "production/03-system-gdd.md", "sections": ["系统", "验收标准"] }
+      ]
+    },
+    {
+      "id": "G04", "stage": "systems", "title": "核心循环与首版验收定义", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/04-core-loop.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/04-core-loop.md", "sections": ["核心循环", "验收标准", "失败条件"] }
+      ]
+    },
+    {
+      "id": "G05", "stage": "systems", "title": "难度曲线 / 数值平衡证据", "type": "hybrid",
+      "checks": [ { "kind": "board_gates_pass", "gates": ["balance"] } ]
+    },
+    {
+      "id": "G06", "stage": "technical", "title": "技术架构与 ADR", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/06-architecture.md", "minChars": 80 },
+        { "kind": "markdown_sections", "path": "production/06-architecture.md", "sections": ["架构", "关键决策", "回滚方案"] }
+      ]
+    },
+    {
+      "id": "G07", "stage": "technical", "title": "测试策略与验收清单", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/07-test-plan.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/07-test-plan.md", "sections": ["测试范围", "验收清单", "回归"] }
+      ]
+    },
+    {
+      "id": "G08", "stage": "preproduction", "title": "垂直切片可玩", "type": "hybrid",
+      "checks": [ { "kind": "board_gates_pass", "gates": ["build", "logic", "contract"] } ]
+    },
+    {
+      "id": "G09", "stage": "preproduction", "title": "美术风格与资产规范", "type": "hybrid",
+      "checks": [
+        { "kind": "board_gates_pass", "gates": ["style"] },
+        { "kind": "file_nonempty", "path": "design/art-bible.md", "minChars": 40 },
+        { "kind": "markdown_sections", "path": "design/art-bible.md", "sections": ["风格", "色板"] }
+      ]
+    },
+    {
+      "id": "G10", "stage": "preproduction", "title": "音频与交互规范", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/10-audio-ux.md", "minChars": 50 },
+        { "kind": "markdown_sections", "path": "production/10-audio-ux.md", "sections": ["音频", "界面", "输入"] }
+      ]
+    },
+    {
+      "id": "G11", "stage": "production", "title": "内容生产表", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/11-content-table.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/11-content-table.md", "sections": ["内容表", "责任", "覆盖"] }
+      ]
+    },
+    {
+      "id": "G12", "stage": "production", "title": "占位资产清零", "type": "deterministic",
+      "checks": [ { "kind": "assets_clear", "requireLicense": true } ]
+    },
+    {
+      "id": "G13", "stage": "production", "title": "内容覆盖验收", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/13-content-coverage.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/13-content-coverage.md", "sections": ["已实现", "缺口", "验收"] }
+      ]
+    },
+    {
+      "id": "G14", "stage": "production", "title": "性能预算通过", "type": "hybrid",
+      "checks": [ { "kind": "board_gates_pass", "gates": ["perf"] } ]
+    },
+    {
+      "id": "G15", "stage": "production", "title": "回归通过", "type": "hybrid",
+      "checks": [ { "kind": "board_gates_pass", "gates": ["regression"] } ]
+    },
+    {
+      "id": "G16", "stage": "production", "title": "可访问性与输入验收", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/16-accessibility.md", "minChars": 50 },
+        { "kind": "markdown_sections", "path": "production/16-accessibility.md", "sections": ["输入", "可访问性", "验收"] }
+      ]
+    },
+    {
+      "id": "G17", "stage": "polish", "title": "试玩与体验复核", "type": "hybrid",
+      "checks": [
+        { "kind": "board_gates_pass", "gates": ["experience"] },
+        { "kind": "file_nonempty", "path": "production/17-playtest-report.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/17-playtest-report.md", "sections": ["试玩", "反馈", "修复"] }
+      ]
+    },
+    {
+      "id": "G18", "stage": "polish", "title": "候选版冻结与风险清单", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/18-rc-risk.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/18-rc-risk.md", "sections": ["冻结", "已知缺陷", "风险"] },
+        { "kind": "no_pending_scope" },
+        { "kind": "no_open_changes" }
+      ]
+    },
+    {
+      "id": "G19", "stage": "release", "title": "发布清单与许可署名", "type": "deterministic",
+      "checks": [
+        { "kind": "file_nonempty", "path": "production/11-release-checklist.md", "minChars": 60 },
+        { "kind": "markdown_sections", "path": "production/11-release-checklist.md", "sections": ["回滚方案", "已知缺陷", "构建哈希", "署名"] },
+        { "kind": "assets_clear", "requireLicense": true, "attributionFile": "production/11-release-checklist.md" }
+      ]
+    },
+    {
+      "id": "G20", "stage": "release", "title": "上线签收", "type": "manual", "requiresSignoff": true,
+      "checks": []
+    }
+  ]
+}
