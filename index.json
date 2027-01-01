@@ -56,11 +56,11 @@
       "versions": [
         {
           "version": "0.3.0",
-          "publishTimestamp": 1798771545,
+          "publishTimestamp": 1798771597,
           "source": {
             "type": "git",
             "url": "https://github.com/JINLUOSHIJIN/dsh-GameAgentStudio",
-            "commit": "0000000000000000000000000000000000000000"
+            "commit": "1495a18ed7b084128b73d9ddeabf8e3f26d8e433"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
