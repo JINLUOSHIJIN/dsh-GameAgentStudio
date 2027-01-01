@@ -1,6 +1,6 @@
 {
   "name": "dsh-game-agent-studio",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": false,
   "description": "Game-development team control plane for DeepSeek Harness: 20-lifecycle-gate catalog with evidence-backed four-state verdicts, scope ledger, 49-role tiered roster with boundary cards, asset/license audit, change transactions with rollback and recheck, and a Web team workbench. Supports DSH 0.3.0-rc.4 and 0.4.0-rc.1.",
   "license": "MIT",
@@ -64,7 +64,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1",
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1",
     "node": ">=24"
   },
   "scripts": {

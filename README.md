@@ -1,8 +1,10 @@
 # dsh-GameAgentStudio · 游戏团队工作台
 
+> **0.4.0（2027-01-01）兼容性更新**：`engines.dsh` 扩展为 `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`，覆盖 DSH 0.3.0-rc.1 起的 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1，以及后续 0.4.x 正式版。0.3.0 已在 DSH 0.3.0-rc.4、0.3.0-rc.5 与 0.4.0-rc.1 完成运行时验证；本次同时保留并跑通 34 项单元测试。扩展区间是兼容声明更新，不等同于逐版本完成实机回归。
+
 [English overview](README.en.md) · [发布说明](RELEASE.md) · [工具参考](docs/TOOLS.md) · [架构](docs/ARCHITECTURE.md) · [DSHM 接入](docs/DSHM-MARKET.md)
 
-> DeepSeek Harness（DSH）的游戏开发团队控制面插件：把**团队、范围、门禁、资产、改动事务**收进项目本地的 `.studio/`，并在 DSH Web 中提供侧栏「游戏团队」工作台。支持 DSH `0.3.0-rc.4` / `0.3.0-rc.5` 与 `0.4.0-rc.1`。
+> DeepSeek Harness（DSH）的游戏开发团队控制面插件：把**团队、范围、门禁、资产、改动事务**收进项目本地的 `.studio/`，并在 DSH Web 中提供侧栏「游戏团队」工作台。声明支持 DSH `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`。
 
 零运行时依赖、无网络请求、不改 DSH 权限设置。插件只读写游戏项目目录内的 `.studio/` 状态，不 spawn 代理、不运行游戏、不替用户签收。
 
@@ -20,7 +22,7 @@
 
 ## 安装
 
-运行要求：DSH `0.3.0-rc.4`、`0.3.0-rc.5` 或 `0.4.0-rc.1`（`engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`）；Node 24（DSH `0.4.0-rc.1` 自身要求 Node `^24.22.3 || >=26.13.1`）。宿主没有额外运行时依赖。
+运行要求：DSH `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`（声明范围覆盖 0.3.0-rc.1 至 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1 及后续 0.4.x 正式版）；Node 24。宿主没有额外运行时依赖。
 
 ### DSH / DSHM 插件安装器
 
@@ -152,7 +154,7 @@ dsh plugin --profile web remove dsh-game-agent-studio
 
 ## 兼容性与验证
 
-- `engines.dsh`: `^0.3.0-rc.4 || ^0.4.0-rc.1`（覆盖 `0.3.0-rc.4`、`0.3.0-rc.5` 与 `0.4.0-rc.1`）。
+- `engines.dsh`: `^0.3.0-rc.1 || ^0.4.0-rc.1 || ^0.4.1-alpha.1`（声明覆盖 0.3.0-rc.1 起的 0.3.x、0.4.0-rc.1 至 0.4.1-alpha.1 及后续 0.4.x 正式版；0.3.0 已在 0.3.0-rc.4、0.3.0-rc.5 与 0.4.0-rc.1 实测）。
 - **DSH `0.4.0-rc.1` 隔离实测**（独立 `DSH_HOME`、DSH Web profile）：
   - `dsh plugin --profile web add <本地目录>` 安装成功，插件版本 `0.3.0`；
   - `ctx.tools.getAll()` 共 24 个工具，包含全部 20 个 `gas_*` 工具；
