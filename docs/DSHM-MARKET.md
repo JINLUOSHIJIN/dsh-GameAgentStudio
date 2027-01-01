@@ -67,9 +67,9 @@ https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-GameAgentStudio@v0.3.0/index.json
 
 > 注意：官方「发现」的安装走 DSH 自身的插件管理器（git spec）。在 DSHM 平板端若安装阶段报错或不支持 git spec，请改用方式 A（DSHM 端侧安装队列接受 `github:owner/repo` 这类 GitHub 源）。
 
-### 方式 C：公共目录（awesome-dsh-plugin 收录后）
+### 方式 C：公共目录（已提交收录 PR，等待仓库满 24 小时）
 
-公共目录由 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 维护，收录条目会进入 dshmarket 的公共目录列表。该仓库要求被收录的 GitHub 仓库创建满 24 小时，因此新仓库发布当天的收录 PR 需要等待条件自动满足后才能合并。合并前请使用方式 A 或方式 B；收录后可直接在插件市场搜索 **GameAgentStudio**。
+公共目录由 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 维护，收录条目会进入 dshmarket 的公共目录列表。本仓库已提交收录 PR（[#28746](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28746)）。该仓库要求被收录的 GitHub 仓库创建满 24 小时，PR 的 Submission gate 会在条件满足后自动重跑并通过（无需重复提交）；合并前请使用方式 A、B 或 D，合并后可直接在插件市场搜索 **GameAgentStudio**。
 
 ### 方式 D：在 DSHM 插件安装入口直接粘贴 GitHub 源
 
@@ -168,7 +168,7 @@ dsh plugin --profile web remove dsh-game-agent-studio
    ```
 
 7. 仓库创建满 24 小时后，向 `awesome-dsh-plugin/awesome-dsh-plugin` 提交收录条目（公共目录）。
-8. 若需要让所有 DSHM 用户无需手动添加目录即可看到，可在公共目录收录前，把同样的 `dshmarket-catalog.json` 作为附加目录提交到 DSHM 社区目录仓库（例如 `sol5766/dshm-market`，按其贡献说明提交条目）。
+8. `awesome-dsh-plugin` 的收录 PR 在仓库创建满 24 小时后由自动门禁通过并等待合并；通用 DSH 插件以该公共目录为主要渠道。DSHM 社区附加目录 `sol5766/dshm-market` 只收录 DSHM 专属插件（本插件是通用 DSH 插件，当前不提交到该目录）；其他 DSHM 专属适配或插件可在该仓库按其贡献说明提交。
 
 ## 故障排查
 

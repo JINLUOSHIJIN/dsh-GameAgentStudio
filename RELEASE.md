@@ -81,6 +81,6 @@ Get-Content .\SHA256SUMS.txt
 
 ## 已知事项
 
-- 公共市场收录（[awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)）要求仓库创建满 24 小时后提交；收录前请在 DSHM 使用自定义目录（方式 A）或索引源（方式 B），或直接使用 `github:` 源安装。
+- 公共市场收录已提交 PR：[awesome-dsh-plugin#28746](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28746)。该目录要求仓库创建满 24 小时，PR 的 Submission gate 会在条件满足后自动重跑并通过；合并前请在 DSHM 使用自定义目录（方式 A）或索引源（方式 B），或直接使用 `github:` 源安装。
 - 门禁只评估项目文件、可选看板与签收证据，不执行引擎测试、不运行游戏；缺少外部证据的门禁为 `UNEVALUATED`。
 - 插件是团队控制面，不 spawn 代理；代理委派请使用 DSH 标准 subagent / team 工具与 `gas_team_brief`。

@@ -59,7 +59,7 @@ https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-GameAgentStudio@v0.3.0/index.json
 
 `index.json` is a `format: 1` document pinned to the release commit. Do not add `dshmarket-catalog.json` as a Discover index source. Official Discover installs through DSH's own plugin manager (git spec); if that fails on the DSHM tablet, use Option A or D instead.
 
-**Option C: public catalog**: once the public catalog index is updated (and the repository is at least 24 hours old), the plugin can be discovered in the public market as **GameAgentStudio**.
+**Option C: public catalog**: the repository is submitted to [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) ([PR #28746](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28746)). That catalog requires the repository to be at least 24 hours old; the Submission gate re-runs automatically and clears after that, then the plugin can be discovered in the public market as **GameAgentStudio**. Until it merges, use Option A, B or D.
 
 **Option D / E**: paste `github:JINLUOSHIJIN/dsh-GameAgentStudio` in the DSHM installer, or download `dsh-game-agent-studio-0.3.0.tgz` and `SHA256SUMS.txt` from GitHub Releases and verify:
 

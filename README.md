@@ -66,9 +66,9 @@ https://cdn.jsdelivr.net/gh/JINLUOSHIJIN/dsh-GameAgentStudio@v0.3.0/index.json
 
 > `index.json` 是 `format: 1` 文档，锁定了发布版本对应的 GitHub 提交。不要拿 `dshmarket-catalog.json` 当索引源添加，格式不同。官方「发现」的安装走 DSH 自身的插件管理器（git spec）；在 DSHM 平板端若安装阶段报错，请改用方式 A 或方式 D。
 
-**方式 C：公共目录收录**
+**方式 C：公共目录（已提交收录 PR，等待仓库满 24 小时）**
 
-目录内容符合 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的公共目录约定。收录后可直接在 DSHM / DSH 的公共插件市场搜到 **GameAgentStudio**（新仓库需创建满 24 小时才能提交收录）。
+已向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提交收录 PR（[#28746](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28746)）。该仓库要求被收录的 GitHub 仓库创建满 24 小时，PR 的 Submission gate 会在条件满足后自动重跑并通过；合并前请使用方式 A、B 或 D，合并后可直接在 DSHM / DSH 的公共插件市场搜到 **GameAgentStudio**。
 
 **方式 D：在 DSHM 插件安装器直接粘贴 GitHub 源**
 
